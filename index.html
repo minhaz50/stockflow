@@ -6,6 +6,87 @@
     <title>StockFlow</title>
   </head>
   <body>
-    <h1>StockFlow</h1>
+    <div class="app">
+      <div class="sidebar">
+        <h1>StockFlow</h1>
+        <button
+          class="nav"
+          data-page="dashboard"
+          onclick="showPage('dashboard')"
+        >
+          Dashboard
+        </button>
+        <button class="nav" data-page="products" onclick="showPage('products')">
+          Products
+        </button>
+        <button
+          class="nav"
+          data-page="inventory"
+          onclick="showPage('inventory')"
+        >
+          Inventory
+        </button>
+        <button class="nav" data-page="orders" onclick="showPage('orders')">
+          Orders
+        </button>
+        <button class="nav" data-page="activity" onclick="showPage('activity')">
+          Activity
+        </button>
+      </div>
+
+      <div class="content">
+        <div id="page-dashboard" class="page"></div>
+
+        <div id="page-products" class="page hidden">
+          <h2>Products</h2>
+          <div class="toolbar">
+            <input
+              id="product-search"
+              placeholder="Search name"
+              oninput="renderProducts()"
+            />
+            <select id="product-category" onchange="renderProducts()"></select>
+            <select id="product-sort" onchange="renderProducts()">
+              <option value="name">Sort: Name</option>
+              <option value="price-low">Price: low to high</option>
+              <option value="price-high">Price: high to low</option>
+              <option value="stock-low">Stock: low to high</option>
+              <option value="stock-high">Stock: high to low</option>
+            </select>
+            <button class="btn" onclick="openProductForm()">Add product</button>
+          </div>
+          <div id="product-table"></div>
+        </div>
+
+        <div id="page-inventory" class="page hidden"></div>
+
+        <div id="page-orders" class="page hidden">
+          <h2>Orders</h2>
+          <div class="toolbar">
+            <input
+              id="order-search"
+              placeholder="Search order # or customer"
+              oninput="renderOrders()"
+            />
+            <select id="order-status" onchange="renderOrders()">
+              <option value="all">All statuses</option>
+              <option value="pending">Pending</option>
+              <option value="processing">Processing</option>
+              <option value="completed">Completed</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+            <button class="btn" onclick="openOrderForm()">Create order</button>
+          </div>
+          <div id="order-table"></div>
+        </div>
+
+        <div id="page-activity" class="page hidden"></div>
+      </div>
+    </div>
+
+    <div id="message" class="message hidden"></div>
+    <div id="modal" class="modal hidden">
+      <div id="modal-content" class="modal-box"></div>
+    </div>
   </body>
 </html>
