@@ -1,0 +1,274 @@
+:root {
+  --bg: #eef1f4;
+  --card: #ffffff;
+  --text: #16222b;
+  --gray: #667784;
+  --line: #d9e0e6;
+  --brand: #0f5c63;
+  --green: #1d7a46;
+  --green-bg: #dff3e7;
+  --amber: #8a5a00;
+  --amber-bg: #ffecc2;
+  --red: #a12b2b;
+  --red-bg: #fadcdc;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.hidden {
+  display: none !important;
+}
+
+.app {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  min-height: 100vh;
+}
+.sidebar {
+  background: #14272d;
+  padding: 20px 12px;
+}
+
+.sidebar h1 {
+  color: white;
+  font-size: 20px;
+  margin: 0 0 20px 8px;
+}
+.sidebar button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  color: white;
+  padding: 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 15px;
+}
+.sidebar button:hover,
+.sidebar button.active {
+  background: rgba(255, 255, 255, 0.15);
+}
+.content {
+  padding: 24px;
+  min-width: 0;
+}
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+input,
+select {
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--card);
+  color: var(--text);
+  font-size: 14px;
+}
+.btn {
+  background: var(--brand);
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+.btn.light {
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--line);
+}
+.btn.red {
+  background: var(--red);
+}
+.btn.small {
+  padding: 4px 8px;
+  font-size: 12px;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.card,
+.panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px;
+}
+.card span {
+  color: var(--gray);
+  font-size: 13px;
+}
+.card b {
+  display: block;
+  font-size: 26px;
+}
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+}
+.panel h3 {
+  margin-top: 0;
+}
+.alert {
+  background: var(--amber-bg);
+  color: var(--amber);
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin-bottom: 14px;
+}
+.table-wrap {
+  overflow-x: auto;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th,
+td {
+  text-align: left;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+th {
+  color: var(--gray);
+  font-size: 13px;
+}
+.empty,
+.loading {
+  padding: 24px;
+  text-align: center;
+  color: var(--gray);
+}
+.badge {
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: bold;
+}
+.ok,
+.completed {
+  background: var(--green-bg);
+  color: var(--green);
+}
+.low,
+.pending,
+.processing {
+  background: var(--amber-bg);
+  color: var(--amber);
+}
+.out,
+.cancelled {
+  background: var(--red-bg);
+  color: var(--red);
+}
+
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.modal-box {
+  background: var(--card);
+  padding: 20px;
+  border-radius: 10px;
+  width: 90%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+.modal-box label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 13px;
+  color: var(--gray);
+}
+.modal-box label input {
+  display: block;
+  width: 100%;
+  margin-top: 3px;
+}
+.order-line {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.order-line select {
+  flex: 1;
+}
+.order-line input {
+  width: 70px;
+}
+.buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+}
+.error-text {
+  color: var(--red);
+  min-height: 18px;
+}
+
+.message {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  color: white;
+}
+.message.success {
+  background: var(--green);
+}
+.message.error {
+  background: var(--red);
+}
+@media (max-width: 800px) {
+  .app {
+    grid-template-columns: 1fr;
+  }
+  .sidebar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 10px;
+  }
+  .sidebar h1 {
+    margin: 0 10px 0 0;
+  }
+  .sidebar button {
+    width: auto;
+  }
+  .content {
+    padding: 14px;
+  }
+}
