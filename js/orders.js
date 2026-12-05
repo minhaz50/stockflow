@@ -151,3 +151,111 @@ function saveOrder() {
   refresh();
   showMessage("Order created and stock reduced.", "success");
 }
+function getOrder(id) {
+  return data.orders.find(function (o) {
+    return o.id === id;
+  });
+}
+
+function viewOrder(id) {
+  const order = getOrder(id);
+  const isFinal = order.status === "completed" || order.status === "cancelled";
+
+  let html = "<h3>Order #" + order.id + " - " + safe(order.customer) + "</h3>";
+  html += "<p>" + order.time + " " + statusBadge(order.status) + "</p>";
+  html +=
+    '<div class="table-wrap"><table><tr><th>Item</th><th>Price</th><th>Qty</th><th>Subtotal</th></tr>';
+  for (const item of order.items) {
+    html +=
+      "<tr><td>" +
+      safe(item.name) +
+      "</td><td>" +
+      formatMoney(item.price) +
+      "</td><td>" +
+      item.qty +
+      "</td><td>" +
+      formatMoney(item.price * item.qty) +
+      "</td></tr>";
+  }
+  html += "</table></div>";
+  html += "<p><b>Total: " + formatMoney(order.total) + "</b></p>";
+
+  if (!isFinal) {
+    html += '<label>Status <select id="f-status">';
+    for (const s of ["pending", "processing", "completed"]) {
+      const selected = s === order.status ? " selected" : "";
+      html += '<option value="' + s + '"' + selected + ">" + s + "</option>";
+    }
+    html += "</select></label>";
+  }
+
+  html += '<p id="form-error" class="error-text"></p>';
+  html += '<div class="buttons">';
+  html += '<button class="btn light" onclick="closeModal()">Close</button>';
+  if (!isFinal) {
+    html +=
+      '<button class="btn red" onclick="cancelOrder(' +
+      order.id +
+      ')">Cancel order</button>';
+    html +=
+      '<button class="btn" onclick="updateStatus(' +
+      order.id +
+      ')">Update status</button>';
+  }
+  html += "</div>";
+  openModal(html);
+}
+
+function updateStatus(id) {
+  const order = getOrder(id);
+  const newStatus = document.getElementById("f-status").value;
+
+  if (order.status === "completed" || order.status === "cancelled") {
+    return showFormError(
+      "This order is " + order.status + " and can no longer be changed.",
+    );
+  }
+  if (newStatus === order.status) return closeModal();
+
+  addLog(
+    "Order #" +
+      order.id +
+      " status changed from " +
+      order.status +
+      " to " +
+      newStatus,
+  );
+  order.status = newStatus;
+  closeModal();
+  refresh();
+  showMessage("Status updated.", "success");
+}
+
+function cancelOrder(id) {
+  const order = getOrder(id);
+
+  if (order.status === "cancelled")
+    return showFormError("This order is already cancelled.");
+  if (order.status === "completed")
+    return showFormError("Completed orders cannot be cancelled.");
+  if (
+    !confirm(
+      "Cancel order #" +
+        order.id +
+        "? Its stock will be returned to inventory.",
+    )
+  )
+    return;
+
+  for (const item of order.items) {
+    const product = getProduct(item.productId);
+    if (product) {
+      changeStock(product, item.qty, "Order #" + order.id + " cancelled");
+    }
+  }
+  order.status = "cancelled";
+  addLog("Cancelled order #" + order.id + " and restored stock");
+  closeModal();
+  refresh();
+  showMessage("Order cancelled and stock restored.", "success");
+}
