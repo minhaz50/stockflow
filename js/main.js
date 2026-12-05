@@ -23,6 +23,7 @@ function showPage(name) {
     }
     if (name === "inventory") renderInventory();
     if (name === "orders") renderOrders();
+    if (name === "activity") renderActivity();
   }
 }
 
@@ -39,3 +40,16 @@ function startApp() {
 document.getElementById("page-dashboard").innerHTML =
   '<p class="loading">Loading StockFlow...</p>';
 setTimeout(startApp, 300);
+
+function toggleDark() {
+  document.body.classList.toggle("dark");
+  if (document.body.classList.contains("dark")) {
+    localStorage.setItem("stockflow-dark", "yes");
+  } else {
+    localStorage.setItem("stockflow-dark", "no");
+  }
+}
+
+if (localStorage.getItem("stockflow-dark") === "yes") {
+  document.body.classList.add("dark");
+}

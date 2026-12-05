@@ -265,6 +265,22 @@ th {
 .message.error {
   background: var(--red);
 }
+
+body.dark {
+  --bg: #0f171b;
+  --card: #18242a;
+  --text: #e6edf0;
+  --gray: #90a2ac;
+  --line: #2a3a42;
+  --brand: #2a8f99;
+  --green: #6fd49b;
+  --green-bg: #17382a;
+  --amber: #f0c35a;
+  --amber-bg: #3d2f0c;
+  --red: #d65a5a;
+  --red-bg: #3d1717;
+}
+
 @media (max-width: 800px) {
   .app {
     grid-template-columns: 1fr;
