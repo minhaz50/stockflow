@@ -293,3 +293,11 @@ function cancelOrder(id) {
   refresh();
   showMessage("Order cancelled and stock restored.", "success");
 }
+
+function exportOrders() {
+  const rows = [["Order", "Customer", "Date", "Status", "Total"]];
+  for (const o of data.orders) {
+    rows.push([o.id, o.customer, o.time, o.status, o.total]);
+  }
+  downloadCsv("orders.csv", rows);
+}

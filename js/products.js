@@ -200,3 +200,11 @@ function deleteProduct(id) {
   showMessage("Product deleted.", "success");
   refresh();
 }
+
+function exportProducts() {
+  const rows = [["Name", "SKU", "Category", "Price", "Stock", "Threshold"]];
+  for (const p of data.products) {
+    rows.push([p.name, p.sku, p.category, p.price, p.stock, p.threshold]);
+  }
+  downloadCsv("products.csv", rows);
+}

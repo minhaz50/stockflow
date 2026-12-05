@@ -41,6 +41,17 @@ document.getElementById("page-dashboard").innerHTML =
   '<p class="loading">Loading StockFlow...</p>';
 setTimeout(startApp, 300);
 
+// Dark Mode
+
+function updateThemeButton() {
+  const button = document.getElementById("theme-btn");
+  if (document.body.classList.contains("dark")) {
+    button.textContent = "System mode";
+  } else {
+    button.textContent = "Dark mode";
+  }
+}
+
 function toggleDark() {
   document.body.classList.toggle("dark");
   if (document.body.classList.contains("dark")) {
@@ -48,8 +59,10 @@ function toggleDark() {
   } else {
     localStorage.setItem("stockflow-dark", "no");
   }
+  updateThemeButton();
 }
 
 if (localStorage.getItem("stockflow-dark") === "yes") {
   document.body.classList.add("dark");
 }
+updateThemeButton();

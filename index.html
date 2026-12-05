@@ -33,7 +33,9 @@
         <button class="nav" data-page="activity" onclick="showPage('activity')">
           Activity
         </button>
-        <button onclick="toggleDark()">Dark mode</button>
+        <button id="theme-btn" class="theme-btn" onclick="toggleDark()">
+          Dark mode
+        </button>
       </div>
 
       <div class="content">
@@ -56,6 +58,9 @@
               <option value="stock-high">Stock: high to low</option>
             </select>
             <button class="btn" onclick="openProductForm()">Add product</button>
+            <button class="btn light" onclick="exportProducts()">
+              Export CSV
+            </button>
           </div>
           <div id="product-table"></div>
         </div>
@@ -78,6 +83,9 @@
               <option value="cancelled">Cancelled</option>
             </select>
             <button class="btn" onclick="openOrderForm()">Create order</button>
+            <button class="btn light" onclick="exportOrders()">
+              Export CSV
+            </button>
           </div>
           <div id="order-table"></div>
         </div>

@@ -142,3 +142,19 @@ function closeModal() {
 function showFormError(text) {
   document.getElementById("form-error").textContent = text;
 }
+
+// rows is a list of lists, CSV export
+function downloadCsv(filename, rows) {
+  let text = "";
+  for (const row of rows) {
+    const cells = [];
+    for (const cell of row) {
+      cells.push('"' + String(cell).replace(/"/g, '""') + '"');
+    }
+    text += cells.join(",") + "\n";
+  }
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([text], { type: "text/csv" }));
+  link.download = filename;
+  link.click();
+}
