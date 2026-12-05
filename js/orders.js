@@ -48,6 +48,8 @@ function openOrderForm() {
   html += '<div id="order-lines"></div>';
   html +=
     '<button class="btn light small" onclick="addOrderLine()">+ Add product</button>';
+  html +=
+    '<p id="order-summary" class="order-summary">Items: <b>0</b> &nbsp;|&nbsp; Total: <b>$0.00</b></p>';
   html += '<p id="form-error" class="error-text"></p>';
   html += '<div class="buttons">';
   html += '<button class="btn light" onclick="closeModal()">Cancel</button>';
@@ -58,26 +60,58 @@ function openOrderForm() {
 }
 
 function addOrderLine() {
-  let options = '<option value="">Choose product</option>';
+  let options = '<option value="" data-price="0">Choose product</option>';
   for (const p of data.products) {
     if (p.stock > 0) {
       options +=
         '<option value="' +
         p.id +
+        '" data-price="' +
+        p.price +
         '">' +
         safe(p.name) +
+        " - " +
+        formatMoney(p.price) +
         " (" +
         p.stock +
         " in stock)</option>";
     }
   }
   let line = '<div class="order-line">';
-  line += "<select>" + options + "</select>";
-  line += '<input type="number" min="1" value="1">';
+  line += '<select onchange="updateOrderTotal()">' + options + "</select>";
   line +=
-    '<button class="btn light small" onclick="this.parentElement.remove()">X</button>';
+    '<input type="number" min="1" value="1" oninput="updateOrderTotal()">';
+  line += '<span class="line-total">$0.00</span>';
+  line +=
+    '<button class="btn light small" onclick="this.parentElement.remove(); updateOrderTotal()">X</button>';
   line += "</div>";
   document.getElementById("order-lines").insertAdjacentHTML("beforeend", line);
+}
+
+// Recalculates every row subtotal and the order total
+function updateOrderTotal() {
+  const rows = document.querySelectorAll("#order-lines .order-line");
+  let totalItems = 0;
+  let totalPrice = 0;
+
+  for (const row of rows) {
+    const select = row.querySelector("select");
+    const price = Number(select.options[select.selectedIndex].dataset.price);
+    let qty = Number(row.querySelector("input").value);
+    if (!Number.isInteger(qty) || qty < 1) qty = 0; // ignore invalid quantities
+
+    const lineTotal = price * qty;
+    row.querySelector(".line-total").textContent = formatMoney(lineTotal);
+    totalItems += qty;
+    totalPrice += lineTotal;
+  }
+
+  document.getElementById("order-summary").innerHTML =
+    "Items: <b>" +
+    totalItems +
+    "</b> &nbsp;|&nbsp; Total: <b>" +
+    formatMoney(totalPrice) +
+    "</b>";
 }
 
 function saveOrder() {

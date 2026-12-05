@@ -227,6 +227,19 @@ th {
 .order-line input {
   width: 70px;
 }
+.line-total {
+  min-width: 70px;
+  text-align: right;
+  align-self: center;
+  font-size: 14px;
+}
+.order-summary {
+  margin: 12px 0 0;
+  padding: 10px;
+  background: var(--bg);
+  border-radius: 6px;
+  text-align: right;
+}
 .buttons {
   display: flex;
   justify-content: flex-end;
