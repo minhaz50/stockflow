@@ -21,6 +21,8 @@ function showPage(name) {
       fillCategories();
       renderProducts();
     }
+    if (name === "inventory") renderInventory();
+    if (name === "orders") renderOrders();
   }
 }
 
