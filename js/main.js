@@ -7,7 +7,7 @@ function showPage(name) {
   for (const page of pages) {
     page.classList.add("hidden");
   }
-  document.getElementById("page-" + name).classList.remove(hidden);
+  document.getElementById("page-" + name).classList.remove("hidden");
 
   const buttons = document.querySelectorAll(".nav");
   for (const button of buttons) {
@@ -17,6 +17,10 @@ function showPage(name) {
     }
     // draw the page content
     if (name === "dashboard") renderDashboard();
+    if (name === "products") {
+      fillCategories();
+      renderProducts();
+    }
   }
 }
 

@@ -1,10 +1,10 @@
 let data = {
   products: [],
   orders: [],
+  history: [],
   logs: [],
   nextOrderId: 1001,
 };
-
 function saveData() {
   localStorage.setItem("stockflow", JSON.stringify(data));
 }
@@ -70,7 +70,7 @@ function now() {
 }
 
 function formatMoney(amount) {
-  return "$" + Number(amout).toFixed(2);
+  return "$" + Number(amount).toFixed(2);
 }
 
 function safe(text) {
