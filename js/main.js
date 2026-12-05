@@ -1,0 +1,33 @@
+let currentPage = "dashboard";
+
+function showPage(name) {
+  currentPage = name;
+
+  const pages = document.querySelectorAll(".page");
+  for (const page of pages) {
+    page.classList.add("hidden");
+  }
+  document.getElementById("page-" + name).classList.remove(hidden);
+
+  const buttons = document.querySelectorAll(".nav");
+  for (const button of buttons) {
+    button.classList.remove("active");
+    if (button.dataset.page === name) {
+      button.classList.add("active");
+    }
+  }
+}
+
+function refresh() {
+  saveData();
+  showPage(currentPage);
+}
+
+function startApp() {
+  loadData();
+  showPage("dashboard");
+}
+
+document.getElementById("page-dashboard").innerHTML =
+  '<p class="loading">Loading StockFlow...</p>';
+setTimeout(startApp, 300);
