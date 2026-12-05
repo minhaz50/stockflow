@@ -82,3 +82,121 @@ function renderProducts() {
   html += "</table></div>";
   box.innerHTML = html;
 }
+function openProductForm(id) {
+  let product = {
+    name: "",
+    sku: "",
+    category: "",
+    price: "",
+    stock: 0,
+    threshold: 5,
+  };
+  if (id === undefined) {
+    editingProductId = null;
+  } else {
+    editingProductId = id;
+    product = getProduct(id);
+  }
+
+  let html =
+    "<h3>" +
+    (editingProductId === null ? "Add product" : "Edit product") +
+    "</h3>";
+  html +=
+    '<label>Name <input id="f-name" value="' +
+    safe(product.name) +
+    '"></label>';
+  html +=
+    '<label>SKU <input id="f-sku" value="' + safe(product.sku) + '"></label>';
+  html +=
+    '<label>Category <input id="f-category" value="' +
+    safe(product.category) +
+    '"></label>';
+  html +=
+    '<label>Price <input id="f-price" type="number" step="0.01" value="' +
+    product.price +
+    '"></label>';
+  if (editingProductId === null) {
+    html +=
+      '<label>Initial stock <input id="f-stock" type="number" value="0"></label>';
+  }
+  html +=
+    '<label>Low-stock threshold <input id="f-threshold" type="number" value="' +
+    product.threshold +
+    '"></label>';
+  html += '<p id="form-error" class="error-text"></p>';
+  html += '<div class="buttons">';
+  html += '<button class="btn light" onclick="closeModal()">Cancel</button>';
+  html += '<button class="btn" onclick="saveProduct()">Save</button>';
+  html += "</div>";
+  openModal(html);
+}
+
+function skuExists(sku, ignoreId) {
+  for (const p of data.products) {
+    if (p.sku.toLowerCase() === sku.toLowerCase() && p.id !== ignoreId)
+      return true;
+  }
+  return false;
+}
+
+function saveProduct() {
+  const name = document.getElementById("f-name").value.trim();
+  const sku = document.getElementById("f-sku").value.trim();
+  const category = document.getElementById("f-category").value.trim();
+  const price = Number(document.getElementById("f-price").value);
+  const threshold = Number(document.getElementById("f-threshold").value);
+  let stock = 0;
+  if (editingProductId === null) {
+    stock = Number(document.getElementById("f-stock").value);
+  }
+
+  if (name === "") return showFormError("Name is required.");
+  if (sku === "") return showFormError("SKU is required.");
+  if (skuExists(sku, editingProductId))
+    return showFormError("This SKU is already used by another product.");
+  if (category === "") return showFormError("Category is required.");
+  if (!(price > 0)) return showFormError("Price must be more than 0.");
+  if (!Number.isInteger(stock) || stock < 0)
+    return showFormError("Stock must be a whole number, 0 or more.");
+  if (!Number.isInteger(threshold) || threshold < 0)
+    return showFormError("Threshold must be a whole number, 0 or more.");
+
+  if (editingProductId === null) {
+    const product = {
+      id: Date.now(),
+      name: name,
+      sku: sku,
+      category: category,
+      price: price,
+      stock: 0,
+      threshold: threshold,
+    };
+    data.products.push(product);
+    if (stock > 0) changeStock(product, stock, "Initial stock");
+    addLog("Created product " + name + " (" + sku + ")");
+    showMessage("Product added.", "success");
+  } else {
+    const product = getProduct(editingProductId);
+    product.name = name;
+    product.sku = sku;
+    product.category = category;
+    product.price = price;
+    product.threshold = threshold;
+    addLog("Updated product " + name);
+    showMessage("Product updated.", "success");
+  }
+  closeModal();
+  refresh();
+}
+
+function deleteProduct(id) {
+  const product = getProduct(id);
+  if (!confirm('Delete "' + product.name + '"? This cannot be undone.')) return;
+  data.products = data.products.filter(function (p) {
+    return p.id !== id;
+  });
+  addLog("Deleted product " + product.name);
+  showMessage("Product deleted.", "success");
+  refresh();
+}
