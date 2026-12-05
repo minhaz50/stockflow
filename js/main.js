@@ -15,6 +15,8 @@ function showPage(name) {
     if (button.dataset.page === name) {
       button.classList.add("active");
     }
+    // draw the page content
+    if (name === "dashboard") renderDashboard();
   }
 }
 
